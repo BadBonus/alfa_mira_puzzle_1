@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Алтарь переправы</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="stage">
+        <div class="altar" id="altar">
+            <img class="altar__bg" src="assets/bg.png" alt="Каменная плита с четырьмя высеченными символами" width="1024" height="682" draggable="false">
+            <button type="button" class="rune rune--goat" data-symbol="goat" aria-label="Коза" aria-pressed="false">
+                <img class="rune__glow" src="assets/goat.png" alt="" aria-hidden="true" draggable="false">
+            </button>
+            <button type="button" class="rune rune--plant" data-symbol="plant" aria-label="Растение" aria-pressed="false">
+                <img class="rune__glow" src="assets/plant.png" alt="" aria-hidden="true" draggable="false">
+            </button>
+            <button type="button" class="rune rune--wolf" data-symbol="wolf" aria-label="Волк" aria-pressed="false">
+                <img class="rune__glow" src="assets/wolf.png" alt="" aria-hidden="true" draggable="false">
+            </button>
+            <button type="button" class="rune rune--boat" data-symbol="boat" aria-label="Лодка" aria-pressed="false">
+                <img class="rune__glow" src="assets/boat.png" alt="" aria-hidden="true" draggable="false">
+            </button>
+        </div>
+    </main>
+    <script defer src="app.js"></script>
+</body>
+</html>

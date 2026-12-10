@@ -1,0 +1,190 @@
+/*
+  Калиброванная таблица координат символов относительно каменной плиты bg.png (1024x682):
+  - goat  (Коза, сверху):   left: 35.17%; top: 7.55%; width: 29.05%; height: 49.83%;
+  - boat  (Лодка, снизу):   left: 31.17%; top: 61.74%; width: 36.74%; height: 25.41%;
+  - plant (Растение, слева): left: 4.40%; top: 20.21%; width: 26.70%; height: 55.04%;
+  - wolf  (Волк, справа):   left: 64.41%; top: 24.63%; width: 30.20%; height: 50.85%;
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    background-color: #0d0e0d;
+    background-image: radial-gradient(circle at 50% 50%, #1d201c 0%, #0b0c0b 100%);
+    color-scheme: dark;
+    min-height: 100vh;
+    min-block-size: 100dvh;
+}
+
+.stage {
+    min-height: 100vh;
+    min-block-size: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.5rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px));
+}
+
+.altar {
+    position: relative;
+    aspect-ratio: 1024 / 682;
+    width: min(100%, 1100px, calc((100vh - 1.25rem) * 1024 / 682));
+    width: min(100%, 1100px, calc((100dvh - 1.25rem) * 1024 / 682));
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.altar__bg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.rune {
+    position: absolute;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+}
+
+.rune:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.55);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.rune--goat {
+    left: 35.17%;
+    top: 7.55%;
+    width: 29.05%;
+    height: 49.83%;
+    --rune-glow: rgba(255, 204, 45, 0.75);
+}
+
+.rune--boat {
+    left: 31.17%;
+    top: 61.74%;
+    width: 36.74%;
+    height: 25.41%;
+    --rune-glow: rgba(0, 195, 255, 0.78);
+}
+
+.rune--plant {
+    left: 4.40%;
+    top: 20.21%;
+    width: 26.70%;
+    height: 55.04%;
+    --rune-glow: rgba(40, 225, 92, 0.75);
+}
+
+.rune--wolf {
+    left: 64.41%;
+    top: 24.63%;
+    width: 30.20%;
+    height: 50.85%;
+    --rune-glow: rgba(255, 52, 52, 0.78);
+}
+
+.rune__glow {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.985);
+    filter: drop-shadow(0 0 0 transparent);
+    transition: opacity 0.32s ease, transform 0.32s ease, filter 0.32s ease;
+}
+
+.rune.is-active .rune__glow {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 14px var(--rune-glow));
+}
+
+
+
+@keyframes rune-conflict-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+@keyframes rune-conflict-flare {
+    0% { opacity: 0.25; filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 60, 40, 0.85)); }
+    25% { opacity: 0.95; filter: brightness(1.45) drop-shadow(0 0 24px rgba(255, 50, 30, 0.95)); }
+    55% { opacity: 0.35; filter: brightness(1.1) drop-shadow(0 0 12px rgba(255, 50, 30, 0.8)); }
+    80% { opacity: 0.92; filter: brightness(1.4) drop-shadow(0 0 22px rgba(255, 50, 30, 0.95)); }
+    100% { opacity: 0; filter: drop-shadow(0 0 0 transparent); }
+}
+
+.rune.is-culprit {
+    animation: rune-conflict-shake 0.45s ease-in-out 2;
+}
+
+.rune.is-culprit .rune__glow {
+    animation: rune-conflict-flare 0.95s ease-in-out forwards;
+}
+
+@keyframes rune-victory-shimmer {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1) drop-shadow(0 0 14px var(--rune-glow));
+    }
+    50% {
+        opacity: 0.56;
+        transform: scale(1.022);
+        filter: brightness(1.42) drop-shadow(0 0 30px var(--rune-glow));
+    }
+}
+
+.altar--victory .rune.is-active .rune__glow {
+    animation: rune-victory-shimmer 1.65s ease-in-out infinite;
+}
+
+.altar--victory .rune--goat.is-active .rune__glow  { animation-delay: 0s; }
+.altar--victory .rune--wolf.is-active .rune__glow  { animation-delay: 0.22s; }
+.altar--victory .rune--boat.is-active .rune__glow  { animation-delay: 0.44s; }
+.altar--victory .rune--plant.is-active .rune__glow { animation-delay: 0.66s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .rune__glow {
+        transition: opacity 0.12s linear;
+        transform: none;
+    }
+    .rune.is-culprit {
+        animation: none;
+    }
+    .altar--victory .rune.is-active .rune__glow {
+        transform: none;
+        animation-name: rune-victory-shimmer-calm;
+        animation-duration: 2.6s;
+    }
+}
+
+@keyframes rune-victory-shimmer-calm {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1) drop-shadow(0 0 14px var(--rune-glow));
+    }
+    50% {
+        opacity: 0.65;
+        filter: brightness(1.3) drop-shadow(0 0 24px var(--rune-glow));
+    }
+}
